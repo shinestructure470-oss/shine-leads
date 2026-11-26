@@ -1,0 +1,10 @@
+{
+  "name": "Shine Tensile Quotation Manager",
+  "short_name": "Shine Leads",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#132b46",
+  "description": "Offline quotation and follow-up tracker for Shine Tensile Structure."
+}

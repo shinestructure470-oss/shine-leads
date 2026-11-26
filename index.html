@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132b46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shine Leads">
+<link rel="manifest" href="manifest.json">
+<title>Shine Leads | Quotation Manager</title>
+<style>
+:root{--navy:#132b46;--blue:#245b91;--bg:#f3f6fa;--ink:#182433;--muted:#657386;--line:#e2e8f0;--green:#16794b;--red:#b83a3a;--amber:#946200}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#132b46,#245b91);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;opacity:.8;margin-top:4px}.pill{font-size:11px;border:1px solid #ffffff66;border-radius:30px;padding:6px 9px}
+main{max-width:850px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 10px;box-shadow:0 3px 12px #17324d08}.num{font-size:25px;font-weight:800}.label{font-size:11px;color:var(--muted);margin-top:2px}.green{color:var(--green)}.orange{color:var(--amber)}
+.actions{display:flex;gap:8px;margin:15px 0 11px}.btn{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:14px;background:var(--navy);color:#fff;cursor:pointer}.btn.secondary{background:#e5edf6;color:var(--navy)}.btn.small{padding:8px 10px;font-size:12px}.btn.danger{background:#fff0f0;color:var(--red)}
+.searchrow{display:flex;gap:8px;margin:10px 0}.searchrow input,.searchrow select,input,textarea,select{font:inherit}.searchrow input{flex:1;min-width:0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.lead{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px;box-shadow:0 2px 8px #17324d06}
+.leadtop{display:flex;gap:11px;align-items:flex-start}.tick{width:27px;height:27px;flex:0 0 27px;border:2px solid #aab7c6;border-radius:8px;background:#fff;color:#fff;font-size:17px;font-weight:800;display:grid;place-items:center;padding:0;cursor:pointer}.tick.done{background:var(--green);border-color:var(--green)}
+.leadmain{min-width:0;flex:1}.name{font-weight:750;font-size:15px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.status{font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;white-space:nowrap;background:#fff2df;color:var(--amber)}.status.sent{background:#e4f5eb;color:var(--green)}
+.leadbottom{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 0 38px}.chip{font-size:11px;color:#41536a;background:#f0f4f8;border-radius:7px;padding:6px 8px}.leadtools{display:flex;gap:6px;margin-left:auto}.iconbtn{border:0;background:#edf2f7;color:#33465d;border-radius:8px;padding:7px 9px;font-size:12px}
+.empty{background:#fff;border:1px dashed #bdc9d8;padding:25px;text-align:center;border-radius:14px;color:var(--muted)}
+dialog{border:0;border-radius:18px;padding:0;width:min(94vw,520px);max-height:88vh;box-shadow:0 20px 60px #0004}dialog::backdrop{background:#0b1b2d88}.modalhead{padding:17px 18px;background:var(--navy);color:white;font-weight:800}.modalbody{padding:16px;overflow:auto;max-height:70vh}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;color:#536276;margin-bottom:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.modalfoot .btn{flex:1}
+footer{text-align:center;color:#8290a0;font-size:11px;padding:15px}
+@media(min-width:650px){.list{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.lead{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">SHINE TENSILE STRUCTURE</div><div class="sub">Quotation & follow-up manager</div></div><div class="pill">OFFLINE READY</div></div></header>
+<main>
+ <div class="stats">
+  <div class="stat"><div class="num" id="total">0</div><div class="label">TOTAL LEADS</div></div>
+  <div class="stat"><div class="num green" id="sent">0</div><div class="label">QUOTATIONS SENT</div></div>
+  <div class="stat"><div class="num orange" id="pending">0</div><div class="label">PENDING</div></div>
+ </div>
+ <div class="actions"><button class="btn" id="addBtn">＋ Add lead</button><button class="btn secondary" id="backupBtn">Backup / Restore</button></div>
+ <div class="searchrow"><input id="search" placeholder="Search name, phone or city…"><select id="filter" style="max-width:135px"><option value="all">All leads</option><option value="pending">Not sent</option><option value="sent">Sent</option><option value="follow">Follow-up due</option></select></div>
+ <div class="sectionhead"><h2>Your leads</h2><span class="muted" id="shown"></span></div>
+ <div id="leads" class="list"></div>
+</main>
+<footer>Your data is saved on this iPhone/browser. Export a backup regularly.</footer>
+
+<dialog id="leadDialog">
+ <div class="modalhead" id="dialogTitle">Add lead</div>
+ <form id="leadForm">
+  <div class="modalbody">
+   <input type="hidden" id="leadId">
+   <div class="field"><label>CLIENT NAME *</label><input id="name" required placeholder="Client name"></div>
+   <div class="two">
+    <div class="field"><label>PHONE NUMBER</label><input id="phone" type="tel" placeholder="+91…"></div>
+    <div class="field"><label>CITY</label><input id="city" placeholder="City"></div>
+   </div>
+   <div class="two">
+    <div class="field"><label>QUOTATION STATUS</label><select id="isSent"><option value="false">☐ Not sent</option><option value="true">☑ Sent</option></select></div>
+    <div class="field"><label>DATE SENT</label><input id="sentDate" type="date"></div>
+   </div>
+   <div class="two">
+    <div class="field"><label>FOLLOW-UP DATE</label><input id="followDate" type="date"></div>
+    <div class="field"><label>CLIENT RESPONSE</label><select id="response"><option>Not contacted</option><option>Interested</option><option>Negotiating</option><option>No response</option><option>Not interested</option><option>Deal closed</option></select></div>
+   </div>
+   <div class="field"><label>NOTES / QUOTATION AMOUNT</label><textarea id="notes" rows="3" placeholder="Add quotation amount, work details or next action…"></textarea></div>
+  </div>
+  <div class="modalfoot"><button type="button" class="btn secondary" id="cancelBtn">Cancel</button><button type="submit" class="btn">Save lead</button></div>
+ </form>
+</dialog>
+<dialog id="backupDialog"><div class="modalhead">Backup & restore</div><div class="modalbody">
+ <p class="muted">Your leads are stored locally in this browser. Export a JSON backup before changing phones or clearing Safari data.</p>
+ <button class="btn" id="exportBtn" style="width:100%;margin-bottom:10px">Download backup</button>
+ <label class="btn secondary" style="display:block;text-align:center">Restore backup file<input type="file" id="importFile" accept="application/json" style="display:none"></label>
+ <p class="muted" style="margin-top:12px">Restoring replaces the current list with the selected backup.</p>
+ </div><div class="modalfoot"><button class="btn secondary" id="closeBackup">Close</button></div></dialog>
+<script>
+const initial = [
+["Sukul","+919818852226","Noida"],
+["manojambawat","+919711669388","122101 (verify)"],
+["Nitin Choudhary","+919717076080","Delhi"],
+["Praveen kumar","+918532808090","Etawah"],
+["Asem Bhakta Singh","+919612167002","Keishamthong Hodam Leirak"],
+["Sagar","+919582969505","Delhi"],
+["Saurav Naagar","+9199458485292","Noida"],
+["Sachin Tyagi","+917780998724","Meerut City"],
+["Sachin poswal","+917505181531","Greater Noida"],
+["Kirtik Mavi","+919318445742","Ghaziabad"],
+["Vikas","+919311740111","Noida"],
+["Virender Singh Rana","+919679804556","Panchkula"],
+["R K Pandey","+919810214225","Ghaziabad"],
+["Rahul Singh","+918958444533","Gajraula"],
+["Vijay Malpani","+919352225457","Mumbai"],
+["prince Baisla","+919599084128","Ghaziabad"],
+["Rohit Tyagi","+918630635459","Ghaziabad"],
+["Nikhil","+919910009707","Gautam Buddha Nagar"],
+["Darshan Tomer","+917307355501","Gzb"]
+];
+const KEY="shineTensileLeads_v1";
+let leads;
+try { leads=JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if(!Array.isArray(leads)) leads=initial.map((x,i)=>({id:String(i+1),name:x[0],phone:x[1],city:x[2],sent:false,sentDate:"",followDate:"",response:"Not contacted",notes:""}));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(leads));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const sent=leads.filter(x=>x.sent).length;
+ $("total").textContent=leads.length;$("sent").textContent=sent;$("pending").textContent=leads.length-sent;
+ const q=$("search").value.toLowerCase().trim(), f=$("filter").value, today=new Date().toISOString().slice(0,10);
+ const filtered=leads.filter(x=>{
+  const match=[x.name,x.phone,x.city].join(" ").toLowerCase().includes(q);
+  return match&&(f==="all"||(f==="sent"&&x.sent)||(f==="pending"&&!x.sent)||(f==="follow"&&x.followDate&&x.followDate<=today&&x.response!=="Deal closed"));
+ });
+ $("shown").textContent=`${filtered.length} shown`;
+ $("leads").innerHTML=filtered.length?filtered.map(x=>{
+  const due=x.followDate&&x.followDate<=today&&x.response!=="Deal closed";
+  return `<article class="lead">
+   <div class="leadtop">
+    <button class="tick ${x.sent?"done":""}" data-tick="${esc(x.id)}" aria-label="Toggle quotation sent">${x.sent?"✓":""}</button>
+    <div class="leadmain"><div class="name">${esc(x.name)}</div><div class="meta">${esc(x.phone||"No phone")} · ${esc(x.city||"No city")}</div></div>
+    <span class="status ${x.sent?"sent":""}">${x.sent?"Sent":"Not sent"}</span>
+   </div>
+   <div class="leadbottom">
+    ${x.sentDate?`<span class="chip">Sent: ${esc(x.sentDate)}</span>`:""}
+    ${x.followDate?`<span class="chip" style="${due?"background:#fff0e5;color:#a34d00":""}">Follow-up: ${esc(x.followDate)}${due?" · Due":""}</span>`:""}
+    <span class="chip">${esc(x.response||"Not contacted")}</span>
+    ${x.phone?`<a class="chip" href="https://wa.me/${esc(x.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp ↗</a>`:""}
+    <span class="leadtools"><button class="iconbtn" data-edit="${esc(x.id)}">Edit</button><button class="iconbtn" data-delete="${esc(x.id)}">Delete</button></span>
+   </div>${x.notes?`<div class="meta" style="margin:10px 0 0 38px">${esc(x.notes)}</div>`:""}
+  </article>`;
+ }).join(""):`<div class="empty">No leads match this filter.</div>`;
+}
+function openForm(x){
+ $("leadForm").reset();$("leadId").value=x?.id||"";$("dialogTitle").textContent=x?"Edit lead":"Add lead";
+ $("name").value=x?.name||"";$("phone").value=x?.phone||"";$("city").value=x?.city||"";
+ $("isSent").value=String(!!x?.sent);$("sentDate").value=x?.sentDate||"";$("followDate").value=x?.followDate||"";
+ $("response").value=x?.response||"Not contacted";$("notes").value=x?.notes||"";
+ $("leadDialog").showModal();
+}
+$("addBtn").onclick=()=>openForm();$("cancelBtn").onclick=()=>$("leadDialog").close();
+$("leadForm").onsubmit=e=>{e.preventDefault();const id=$("leadId").value;const sent=$("isSent").value==="true";const obj={id:id||String(Date.now()),name:$("name").value.trim(),phone:$("phone").value.trim(),city:$("city").value.trim(),sent,sentDate:sent?($("sentDate").value||new Date().toISOString().slice(0,10)):"",followDate:$("followDate").value,response:$("response").value,notes:$("notes").value.trim()};if(id)leads=leads.map(x=>x.id===id?obj:x);else leads.unshift(obj);save();$("leadDialog").close();render();};
+$("leads").addEventListener("click",e=>{
+ const t=e.target.closest("[data-tick]");if(t){const x=leads.find(x=>x.id===t.dataset.tick);x.sent=!x.sent;x.sentDate=x.sent?(x.sentDate||new Date().toISOString().slice(0,10)):"";save();render();return;}
+ const ed=e.target.closest("[data-edit]");if(ed){openForm(leads.find(x=>x.id===ed.dataset.edit));return;}
+ const del=e.target.closest("[data-delete]");if(del){const x=leads.find(x=>x.id===del.dataset.delete);if(confirm(`Delete ${x.name}?`)){leads=leads.filter(y=>y.id!==x.id);save();render();}}
+});
+$("search").oninput=render;$("filter").onchange=render;
+$("backupBtn").onclick=()=>$("backupDialog").showModal();$("closeBackup").onclick=()=>$("backupDialog").close();
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(leads,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shine-tensile-leads-backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!confirm("Replace your current leads with this backup?"))return;leads=data;save();render();$("backupDialog").close();alert("Backup restored.");}catch(err){alert("This backup file is not valid.");}e.target.value="";};
+save();render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
